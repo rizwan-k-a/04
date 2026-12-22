@@ -1,0 +1,55 @@
+cat /dev/null > ~/.bash_history && history -c && unset HISTFILE && exit
+
+04/
+├── Dockerfile
+├── index.js
+├── package.json
+├── package-lock.json
+└── requirement.txt
+
+>>Step 1: Create a project folder
+
+mkdir 04
+cd 04
+
+>>Step 2: Initialize the Node.js project
+
+npm init -y
+npm install express
+
+>>Step 3: Build the image
+
+sudo docker build -t program-4 .
+
+>>Check that the image was created:
+
+sudo docker images
+
+>>Step 4: Run the container
+
+sudo docker run -d -p 5000:5000 --name pg4-container program-4
+
+>>Check that the container is running:
+
+sudo docker ps
+
+>>Step 5: Check the output
+
+http://localhost:5000
+
+>>Step 6: Push the code to GitHub
+
+git init
+git add .
+git commit -m "First commit"
+git branch -M main
+git remote add origin https://github.com/<username>/04.git
+git push -u origin main
+
+>>Step 7: Update index.js and push the change
+
+sed -i "s/Hello before change/Hello after committing/" index.js
+git diff
+git add index.js
+git commit -m "Second push after change"
+git push -u origin main
