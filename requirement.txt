@@ -53,3 +53,19 @@ git diff
 git add index.js
 git commit -m "Second push after change"
 git push -u origin main
+
+>>Step 8: Run on Minikube (Ubuntu with git, minikube, kubectl, and Docker)
+
+git clone https://github.com/rizwan-k-a/04.git
+cd 04
+
+minikube start --driver=docker
+eval $(minikube docker-env)
+docker build -t program-4:v1 .
+
+kubectl create deployment program-4 --image=program-4:v1
+kubectl expose deployment program-4 --type=NodePort --port=5000
+
+kubectl get pods
+kubectl get svc
+minikube service program-4 --url
